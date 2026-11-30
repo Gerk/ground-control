@@ -48,7 +48,7 @@ of 20 (1–20, 21–40, …), within the selected track's bank; the window shows
 
 **Everywhere:** Volume, Pan, Solo, Mute. On a stereo track, Pan moves the whole image.
 
-**Display On** brings the window back after you close it. **Mode** steps through its views.
+**Display On** shows and hides the window. **Mode** steps through its views.
 
 Each knob turn is one undo step.
 

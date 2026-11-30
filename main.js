@@ -81,7 +81,7 @@ async function bindSession() {
   if (!session) { status('no session open'); return; }
   await session.ready();
   status(''); // the header only speaks up when something's wrong
-  c1 = new Console1(luna, session, { deviceName: savedDevice(), onDisplay: showWindow, onMode: cycleView, onChange: () => {
+  c1 = new Console1(luna, session, { deviceName: savedDevice(), onDisplay: toggleWindow, onMode: cycleView, onChange: () => {
     queueRender();
     clearTimeout(hitTimer);
     hitTimer = setTimeout(() => { if (c1) { c1.lastCc = c1.lastCc && { ...c1.lastCc, cc: -1 }; queueRender(); } }, 600);
@@ -91,12 +91,12 @@ async function bindSession() {
   render();
 }
 
-// The Console 1's Display On button brings this window back (closed or hidden). LUNA has no way
-// to hide one Add On window (window.close() needs a click), so closing it is its close button.
+// The Console 1's Display On button hides and shows this window. show_add_on toggles a window (as
+// LUNA's Add Ons menu does): shown, it closes; closed, it comes back where it was (2026-11-29).
 // A closed window's page keeps running (run_hidden, no unload_on_close), so the C1 still works.
 const ADD_ON_ID = 'com.markguertin.groundcontrol';
-function showWindow() {
-  if (luna && document.visibilityState !== 'visible') luna.gui.showAddOn(ADD_ON_ID).catch(() => {});
+function toggleWindow() {
+  luna?.gui.showAddOn(ADD_ON_ID).catch(() => {});
 }
 document.addEventListener('visibilitychange', () => c1?.setDisplayLit(document.visibilityState === 'visible'));
 
